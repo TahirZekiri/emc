@@ -40,12 +40,15 @@ public class Accommodation {
     @Column(nullable = false)
     private Boolean isRented = false;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "host_id", nullable = false)
     private Host host;
 
     @Column(nullable = false)
     private Integer numRooms;
+
+    @Column(nullable = false)
+    private Integer availableRooms;
 
     @PrePersist
     protected void onCreate() {
