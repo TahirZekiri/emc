@@ -1,4 +1,4 @@
-import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material';
+import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
@@ -30,11 +30,12 @@ export default function Header() {
         </Typography>
 
         <Box sx={{ flexGrow: 1, display: 'flex', gap: 1 }}>
-          {NAV_LINKS.map((link) => (
-            <Button key={link.to} color="inherit" component={Link} to={link.to}>
-              {link.label}
-            </Button>
-          ))}
+          {isAuthenticated &&
+            NAV_LINKS.map((link) => (
+              <Button key={link.to} color="inherit" component={Link} to={link.to}>
+                {link.label}
+              </Button>
+            ))}
         </Box>
 
         {isAuthenticated ? (
@@ -42,9 +43,14 @@ export default function Header() {
             Logout
           </Button>
         ) : (
-          <Button color="inherit" variant="outlined" component={Link} to="/login">
-            Login
-          </Button>
+          <Box display="flex" gap={1}>
+            <Button color="inherit" component={Link} to="/register">
+              Register
+            </Button>
+            <Button color="inherit" variant="outlined" component={Link} to="/login">
+              Login
+            </Button>
+          </Box>
         )}
       </Toolbar>
     </AppBar>

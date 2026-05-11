@@ -49,3 +49,22 @@ export interface Page<T> {
   last: boolean;
   empty: boolean;
 }
+
+export interface AccommodationRequest {
+  name: string;
+  category: AccommodationCategory;
+  hostId: number;
+  numRooms: number;
+  condition: AccommodationCondition;
+}
+
+export interface HostRequest {
+  name: string;
+  surname: string;
+  countryId: number;
+}
+
+export interface CountryRequest {
+  name: string;
+  continent: string;
+}

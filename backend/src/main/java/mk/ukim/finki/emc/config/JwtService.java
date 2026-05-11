@@ -21,7 +21,12 @@ public class JwtService {
     private long expiration;
 
     public String generateToken(UserDetails userDetails) {
+        var claims = new java.util.HashMap<String, Object>();
+        if (userDetails instanceof mk.ukim.finki.emc.model.User u) {
+            claims.put("role", u.getRole().name());
+        }
         return Jwts.builder()
+                .claims(claims)
                 .subject(userDetails.getUsername())
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + expiration))

@@ -1,9 +1,11 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
 import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/auth/ProtectedRoute';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 import AccommodationsPage from './pages/accommodations/AccommodationsPage';
 import AccommodationDetailPage from './pages/accommodations/AccommodationDetailPage';
 import HostsPage from './pages/hosts/HostsPage';
@@ -24,12 +26,18 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'login', element: <LoginPage /> },
-      { path: 'accommodations', element: <AccommodationsPage /> },
-      { path: 'accommodations/:id', element: <AccommodationDetailPage /> },
-      { path: 'hosts', element: <HostsPage /> },
-      { path: 'hosts/:id', element: <HostDetailPage /> },
-      { path: 'countries', element: <CountriesPage /> },
-      { path: 'countries/:id', element: <CountryDetailPage /> },
+      { path: 'register', element: <RegisterPage /> },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { path: 'accommodations', element: <AccommodationsPage /> },
+          { path: 'accommodations/:id', element: <AccommodationDetailPage /> },
+          { path: 'hosts', element: <HostsPage /> },
+          { path: 'hosts/:id', element: <HostDetailPage /> },
+          { path: 'countries', element: <CountriesPage /> },
+          { path: 'countries/:id', element: <CountryDetailPage /> },
+        ],
+      },
     ],
   },
 ]);
