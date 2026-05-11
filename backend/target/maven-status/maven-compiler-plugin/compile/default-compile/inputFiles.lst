@@ -1,4 +1,5 @@
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/EmcApplication.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/config/JacksonConfig.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/config/JwtAuthenticationFilter.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/config/JwtService.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/config/SecurityConfig.java

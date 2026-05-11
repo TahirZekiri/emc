@@ -1,4 +1,5 @@
 mk/ukim/finki/emc/specification/AccommodationSpecification.class
+mk/ukim/finki/emc/config/JacksonConfig.class
 mk/ukim/finki/emc/model/Host.class
 mk/ukim/finki/emc/exception/HostNotFoundException.class
 mk/ukim/finki/emc/scheduler/MaterializedViewRefreshScheduler.class
