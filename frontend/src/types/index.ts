@@ -7,6 +7,12 @@ export interface Country {
   continent: string;
 }
 
+export interface User {
+  id: number;
+  username: string;
+  role: 'ADMIN' | 'USER';
+}
+
 export interface Host {
   id: number;
   name: string;
@@ -56,6 +62,16 @@ export interface AccommodationRequest {
   hostId: number;
   numRooms: number;
   condition: AccommodationCondition;
+}
+
+export interface Reservation {
+  id: number;
+  accommodationId: number;
+  accommodationName: string;
+  userId: number;
+  username: string;
+  reservedAt: string;
+  releaseAt: string;
 }
 
 export interface HostRequest {

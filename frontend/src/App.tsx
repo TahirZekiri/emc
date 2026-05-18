@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AccommodationsPage from './pages/accommodations/AccommodationsPage';
 import AccommodationDetailPage from './pages/accommodations/AccommodationDetailPage';
+import ReservationsPage from './pages/reservations/ReservationsPage';
 import HostsPage from './pages/hosts/HostsPage';
 import HostDetailPage from './pages/hosts/HostDetailPage';
 import CountriesPage from './pages/countries/CountriesPage';
@@ -32,6 +33,7 @@ const router = createBrowserRouter([
         children: [
           { path: 'accommodations', element: <AccommodationsPage /> },
           { path: 'accommodations/:id', element: <AccommodationDetailPage /> },
+          { path: 'reservations', element: <ReservationsPage /> },
           { path: 'hosts', element: <HostsPage /> },
           { path: 'hosts/:id', element: <HostDetailPage /> },
           { path: 'countries', element: <CountriesPage /> },

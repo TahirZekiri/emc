@@ -8,17 +8,21 @@
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/dto/AccommodationShortDto.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/dto/CountryDto.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/dto/HostDto.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/dto/ReservationDto.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/dto/auth/AuthResponse.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/dto/auth/LoginRequest.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/dto/auth/RegisterRequest.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/event/AccommodationFullyOccupiedEvent.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/event/AccommodationRentedEvent.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/AccommodationAlreadyRentedException.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/AccommodationAlreadyReservedException.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/AccommodationNotFoundException.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/AccommodationNotInBadConditionException.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/CountryNotFoundException.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/GlobalExceptionHandler.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/HostCannotReserveOwnAccommodationException.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/HostNotFoundException.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/exception/UserAlreadyHasReservationException.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/listener/AccommodationEventListener.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/Accommodation.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/AccommodationStatsView.java
@@ -26,6 +30,7 @@
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/ActivityLog.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/Country.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/Host.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/Reservation.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/User.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/enums/AccommodationCategory.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/model/enums/AccommodationCondition.java
@@ -38,6 +43,7 @@
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/repository/ActivityLogRepository.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/repository/CountryRepository.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/repository/HostRepository.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/repository/ReservationRepository.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/repository/UserRepository.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/scheduler/MaterializedViewRefreshScheduler.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/AccommodationService.java
@@ -45,11 +51,13 @@
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/AuthService.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/CountryService.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/HostService.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/ReservationService.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/UserDetailsServiceImpl.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/impl/AccommodationServiceImpl.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/impl/ActivityLogServiceImpl.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/impl/CountryServiceImpl.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/impl/HostServiceImpl.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/service/impl/ReservationServiceImpl.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/specification/AccommodationSpecification.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/web/AccommodationController.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/web/AccommodationViewController.java
@@ -57,3 +65,4 @@
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/web/AuthController.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/web/CountryController.java
 /Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/web/HostController.java
+/Users/tahirzekiri/IdeaProjects/emc/backend/src/main/java/mk/ukim/finki/emc/web/ReservationController.java

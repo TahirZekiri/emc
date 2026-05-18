@@ -33,6 +33,15 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage());
     }
 
+    @ExceptionHandler({
+            AccommodationAlreadyReservedException.class,
+            UserAlreadyHasReservationException.class,
+            HostCannotReserveOwnAccommodationException.class
+    })
+    public ResponseEntity<Map<String, Object>> handleReservationConflict(RuntimeException ex) {
+        return buildResponse(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> fieldErrors = new HashMap<>();

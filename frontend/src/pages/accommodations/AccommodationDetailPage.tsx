@@ -1,14 +1,32 @@
-import { Box, Button, Chip, Container, Divider, Grid, Paper, Typography } from '@mui/material';
+import { useState } from 'react';
+import { Alert, Box, Button, Chip, Container, Divider, Grid, Paper, Snackbar, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAccommodation } from '../../hooks/useAccommodation';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorAlert from '../../components/common/ErrorAlert';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { reservationRepository } from '../../api/reservationRepository';
 
 export default function AccommodationDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { data, loading, error } = useAccommodation(Number(id));
+  const [saving, setSaving] = useState(false);
+  const [snack, setSnack] = useState<{ message: string; severity: 'success' | 'error' } | null>(null);
+
+  const handleReserve = async () => {
+    if (!data) return;
+    setSaving(true);
+    try {
+      await reservationRepository.reserve(data.id);
+      setSnack({ message: 'Reservation created.', severity: 'success' });
+    } catch (e: unknown) {
+      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      setSnack({ message: msg ?? 'Failed to create reservation.', severity: 'error' });
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <Container maxWidth="md">
@@ -23,11 +41,16 @@ export default function AccommodationDetailPage() {
         <Paper elevation={3} sx={{ p: 4 }}>
           <Box display="flex" justifyContent="space-between" alignItems="flex-start" mb={2}>
             <Typography variant="h4" fontWeight={700}>{data.name}</Typography>
-            <Chip
-              label={data.isRented ? 'Rented' : 'Available'}
-              color={data.isRented ? 'warning' : 'success'}
-              variant="outlined"
-            />
+            <Box display="flex" gap={1} alignItems="center">
+              <Chip
+                label={data.isRented ? 'Rented' : 'Available'}
+                color={data.isRented ? 'warning' : 'success'}
+                variant="outlined"
+              />
+              <Button variant="contained" onClick={handleReserve} disabled={saving}>
+                Add Reservation
+              </Button>
+            </Box>
           </Box>
 
           <Divider sx={{ mb: 3 }} />
@@ -91,6 +114,17 @@ export default function AccommodationDetailPage() {
           </Grid>
         </Paper>
       )}
+
+      <Snackbar
+        open={!!snack}
+        autoHideDuration={4000}
+        onClose={() => setSnack(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert severity={snack?.severity} onClose={() => setSnack(null)}>
+          {snack?.message}
+        </Alert>
+      </Snackbar>
     </Container>
   );
 }
